@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор BPMN диаграмм</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Генератор бизнес-процессов</h1>
+
+        <form method="POST" action="/" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="user_input">Опишите процесс:</label>
+                <textarea id="user_input" name="user_input" rows="4">{{ user_input if user_input else '' }}</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Или запишите голосовое описание:</label>
+                <div class="audio-controls">
+                    <button type="button" id="startRecord">Начать запись</button>
+                    <button type="button" id="stopRecord" disabled>Остановить запись</button>
+                    <audio id="audioPlayback" controls style="display: none;"></audio>
+                    <input type="file" id="audioFile" name="audio_file" accept="audio/*" style="display: none;">
+                </div>
+            </div>
+
+            <button type="submit">Сгенерировать диаграмму</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if response %}
+            <div class="response">
+                <h3>Результат:</h3>
+                <div class="response-text">{{ response }}</div>
+                {% if image_path %}
+                    <div class="bpmn-diagram">
+                        <h3>BPMN Диаграмма:</h3>
+                        <img src="{{ image_path }}" alt="Сгенерированная BPMN диаграмма">
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // Оригинальный JavaScript код из вопроса остается без изменений
+        let mediaRecorder;
+        let audioChunks = [];
+
+        document.getElementById('startRecord').addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+
+                document.getElementById('startRecord').disabled = true;
+                document.getElementById('stopRecord').disabled = false;
+
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const audioElement = document.getElementById('audioPlayback');
+
+                    audioElement.src = audioUrl;
+                    audioElement.style.display = 'block';
+
+                    const fileInput = document.getElementById('audioFile');
+                    const file = new File([audioBlob], 'recording.wav', { type: 'audio/wav' });
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
+
+                    audioChunks = [];
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+            } catch (err) {
+                alert(`Ошибка доступа к микрофону: ${err.message}`);
+            }
+        });
+
+        document.getElementById('stopRecord').addEventListener('click', () => {
+            mediaRecorder.stop();
+            document.getElementById('startRecord').disabled = false;
+            document.getElementById('stopRecord').disabled = true;
+        });
+    </script>
+</body>
+</html>

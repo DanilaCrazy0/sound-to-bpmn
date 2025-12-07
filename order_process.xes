@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<log xes.version="1.0" xes.features="nested-attributes" xmlns="http://www.xes-standard.org/">
+<extension name="Concept" prefix="concept" uri="http://www.xes-standard.org/concept.xesext"/>
+<extension name="Time" prefix="time" uri="http://www.xes-standard.org/time.xesext"/>
+<extension name="Organizational" prefix="org" uri="http://www.xes-standard.org/org.xesext"/>
+<global scope="trace">
+<string key="concept:name" value="name"/>
+</global>
+<global scope="event">
+<string key="concept:name" value="name"/>
+<date key="time:timestamp" value="timestamp"/>
+<string key="org:resource" value="resource"/>
+</global>
+<!-- Пример полного обслуживания заказа -->
+<trace>
+<string key="concept:name" value="Заказ_АБВ"/>
+<event>
+<string key="concept:name" value="Заказ Подан"/>
+<date key="time:timestamp" value="2023-10-04T10:00:00.000+02:00"/>
+<string key="org:resource" value="Посетитель"/>
+</event>
+<event>
+<string key="concept:name" value="Принять и Регистрировать Заказ"/>
+<date key="time:timestamp" value="2023-10-04T10:02:00.000+02:00"/>
+<string key="org:resource" value="Персонал Кафе"/>
+</event>
+<event>
+<string key="concept:name" value="Подготовить Заказ"/>
+<date key="time:timestamp" value="2023-10-04T10:05:00.000+02:00"/>
+<string key="org:resource" value="Шеф-повар"/>
+</event>
+<event>
+<string key="concept:name" value="Представить Заказ Посетителю"/>
+<date key="time:timestamp" value="2023-10-04T10:07:00.000+02:00"/>
+<string key="org:resource" value="Персонал Кафе"/>
+</event>
+<event>
+<string key="concept:name" value="Менее 5 Минут на Подготовку (Да)"/>
+<date key="time:timestamp" value="2023-10-04T10:08:00.000+02:00"/>
+<string key="org:resource" value="Система"/>
+</event>
+<event>
+<string key="concept:name" value="Предложить Бесплатный Десерт"/>
+<date key="time:timestamp" value="2023-10-04T10:09:00.000+02:00"/>
+<string key="org:resource" value="Персонал Кафе"/>
+</event>
+<event>
+<string key="concept:name" value="Запросить Оплату"/>
+<date key="time:timestamp" value="2023-10-04T10:10:00.000+02:00"/>
+<string key="org:resource" value="Кассир"/>
+</event>
+<event>
+<string key="concept:name" value="Оплата Произведена (Да)"/>
+<date key="time:timestamp" value="2023-10-04T10:12:00.000+02:00"/>
+<string key="org:resource" value="Кассир"/>
+</event>
+<event>
+<string key="concept:name" value="Выдать Сменный Деньги"/>
+<date key="time:timestamp" value="2023-10-04T10:13:00.000+02:00"/>
+<string key="org:resource" value="Кассир"/>
+</event>
+<event>
+<string key="concept:name" value="Заказ Выполнен и Оплачен"/>
+<date key="time:timestamp" value="2023-10-04T10:14:00.000+02:00"/>
+<string key="org:resource" value="Система"/>
+</event>
+</trace>
+<!-- Пример заказа с корректировкой и отсроченной оплатой -->
+<trace>
+<string key="concept:name" value="Заказ_ГДЕ"/>
+<event>
+<string key="concept:name" value="Заказ Подан"/>
+<date key="time:timestamp" value="2023-10-05T11:00:00.000+02:00"/>
+<string key="org:resource" value="Посетитель"/>
+</event>
+<!-- ... (скipped для краткости) -->
+<event>
+<string key="concept:name" value="Полный Заказ? (Нет)"/>
+<date key="time:timestamp" value="2023-10-05T11:05:00.000+02:00"/>
+<string key="org:resource" value="Система"/>
+</event>
+<event>
+<string key="concept:name" value="Корректировка Заказа с Посетителем"/>
+<date key="time:timestamp" value="2023-10-05T11:06:00.000+02:00"/>
+<string key="org:resource" value="Персонал Кафе"/>
+</event>
+<!-- ... (перерегистрация, подготовка, ...) -->
+<event>
+<string key="concept:name" value="Оплата Произведена (Нет)"/>
+<date key="time:timestamp" value="2023-10-05T11:20:00.000+02:00"/>
+<string key="org:resource" value="Кассир"/>
+</event>
+<event>
+<string key="concept:name" value="Повторный Запрос Оплаты"/>
+<date key="time:timestamp" value="2023-10-05T11:21:00.000+02:00"/>
+<string key="org:resource" value="Кассир"/>
+</event>
+<event>
+<string key="concept:name" value="Вторая Попытка Оплаты (Нет)"/>
+<date key="time:timestamp" value="2023-10-05T11:22:00.000+02:00"/>
+<string key="org:resource" value="Система"/>
+</event>
+<event>
+<string key="concept:name" value="Заказ Выполнен, Оплата Отсрочена"/>
+<date key="time:timestamp" value="2023-10-05T11:23:00.000+02:00"/>
+<string key="org:resource" value="Система"/>
+</event>
+</trace>
+</log>
